@@ -39,3 +39,8 @@ This is for fun. Not for serious.
 
 - [Day 1](./src/aoc/solutions/year_2025/day_01.py) ✅✅
 - [Day 2](./src/aoc/solutions/year_2025/day_02.py) ✅✅
+
+### 2026
+
+- [Day 1](./src/aoc/solutions/year_2026/day_01.py) ✅✅
+- [Day 2](./src/aoc/solutions/year_2026/day_02.py) ✅✅
