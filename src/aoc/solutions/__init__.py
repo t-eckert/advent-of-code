@@ -13,5 +13,7 @@ def get(year: int, day: int) -> ModuleType:
         return importlib.import_module(name)
     except ModuleNotFoundError as e:
         if e.name is not None and name.startswith(e.name):
-            raise LookupError(f"No solution for {year} day {day} (expected module {name})") from e
+            raise LookupError(
+                f"No solution for {year} day {day} (expected module {name})"
+            ) from e
         raise
