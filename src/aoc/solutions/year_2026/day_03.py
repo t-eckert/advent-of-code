@@ -91,67 +91,102 @@ This can be done iteratively or recursively.
 Recursive is less code.
 """
 
+import math
+
 from aoc import utils
+
+from dataclasses import dataclass
 
 
 def part_1(puzzle: str) -> int:
     forest = [[loc for loc in row] for row in puzzle.splitlines()]
 
-    print(puzzle)
-    print()
-
     sqrs = 0
-    for x, row in enumerate(forest[:-1]):
-        for y, loc in enumerate(row[:-1]):
+    for y, row in enumerate(forest[:-1]):
+        for x, loc in enumerate(row[:-1]):
             if loc == "#":
-                inset = max(x, y)
-                for side in range(inset + 1, len(forest) - inset):
+                for side in range(1, len(forest) - max(x, y)):
                     crns = corners(forest, x, y, side)
-                    print(x, y, side, crns)
                     if all(c == "#" for c in crns):
                         sqrs += 1
 
     return sqrs
 
 
-def part_2(puzzle: str) -> int:
-    return 2
-
-
 def corners(forest: list[list[str]], origin_x: int, origin_y: int, side: int) -> list:
     return [
-        forest[origin_x][origin_y],
-        forest[origin_x][origin_y + side],
-        forest[origin_x + side][origin_y],
-        forest[origin_x + side][origin_y + side],
+        forest[origin_y][origin_x],
+        forest[origin_y][origin_x + side],
+        forest[origin_y + side][origin_x],
+        forest[origin_y + side][origin_x + side],
     ]
 
 
-sqrct_1 = [
-    """#...#
+def part_2(puzzle: str) -> int:
+    trees = {
+        Point(x, y)
+        for y, row in enumerate(puzzle.splitlines())
+        for x, c in enumerate(row)
+        if c == "#"
+    }
+
+    print(trees)
+
+    return -1
+
+
+@dataclass
+class Point:
+    x: int
+    y: int
+
+    def __hash__(self):
+        return hash((self.x, self.y))
+
+
+def distance(p1: Point, p2: Point) -> float:
+    return math.sqrt(math.pow((p1.x - p2.x), 2) + math.pow((p1.y - p2.y), 2))
+
+
+tests = [
+    [
+        """#...#
 .....
 .....
 .....
 #...#""",
-    """.#..#
+        1,
+    ],
+    [
+        """.#...
+....#
 .....
+#....
+...#.""",
+        1,
+    ],
+    """..#..
 .....
-.#..#
-.....""",
-    """.....
+#...#
 .....
-.##..
-.##..
-.....
-""",
-    """
-#.###
-.##.#
-##.##
-.#.#.
-.##.#""",
+..#..""",
+    [
+        """....#..
+.......
+#......
+.......
+......#
+.......
+..#....""",
+        1,
+    ],
 ]
 
-for sq in sqrct_1:
-    print("===================")
-    assert utils.tee(part_1(sq)) == 1
+for test in tests:
+    print("==test==")
+    print("given")
+    print(test[0])
+    print("expected")
+    print(test[1])
+    print("received")
+    assert utils.tee(part_2(test[0])) == test[1]
