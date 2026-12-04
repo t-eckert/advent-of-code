@@ -44,11 +44,11 @@ def create_blank_soln_if_none_exists(year: int, day: int):
     try:
         with open(f"./src/aoc/solutions/year_{year}/day_{day:02d}.py", "x") as f:
             f.write("""def part_1(puzzle: str) -> int:
-    return 1
+    return -1
 
 
 def part_2(puzzle: str) -> int:
-    return 2
+    return -1
 """)
     except FileExistsError:
         return
